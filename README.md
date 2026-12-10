@@ -29,6 +29,14 @@ Each release contains the complete autonomous skill bundle, including cross-comp
 
 ## 🚀 Installation & Setup
 
+Open the project folder you intend to use in your coding environment and ask your agent:
+
+> Set up sap-dev for this folder and give me its dashboard link.
+
+Use the same command for each new customer/project folder. The agent should reuse the appropriate installation and running Bridge instance, verify the project context and return its complete workspace dashboard link. A fresh folder can obtain the link before its vault or dashboard shortcut exists. Open that link to sign in and create or unlock the workspace vault.
+
+For guided installation on a new computer or a different installation layout, give the agent [INSTALL.md](INSTALL.md). It covers local and shared installations, project links, separate versions and prerequisite preparation. The [Setup guide](https://github.com/stud0709/sap-dev-release/wiki/Setup) provides the human walkthrough. For a manual project-local installation:
+
 1. **Download Archive**: Download `sap-dev-v<version>.zip` from the latest [GitHub Release](https://github.com/stud0709/sap-dev-release/releases).
 2. **Extract into Workspace**: Extract the archive directly into your project's `.agents/skills/` directory:
    ```text
@@ -48,6 +56,8 @@ Each release contains the complete autonomous skill bundle, including cross-comp
    - Follow the step-by-step setup and connection guide in the [Project Wiki](https://github.com/stud0709/sap-dev-release/wiki).
    - Sign in to the intended organization, then unlock the separate workspace vault. Account creation alone does not grant organization access; see [Sign-in and organizations](https://github.com/stud0709/sap-dev-release/wiki/Sign-in-and-Organizations).
    - Configure your target SAP landscape credentials in the local web dashboard.
+
+After workspace initialization, open the generated shortcut for later visits while Bridge is running: `sap-dashboard.url` on Windows, `sap-dashboard.webloc` on macOS, or `sap-dashboard.desktop` on Linux. If the shortcut is missing or points to a different runtime, use the initial command again to obtain the verified link for the current project and instance.
 
 ---
 
