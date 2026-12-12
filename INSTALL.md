@@ -87,7 +87,7 @@ Run checks under the operating-system account and environment that will run Brid
 | Requirement | Check and required action |
 | --- | --- |
 | Supported platform | Detect OS and architecture and match the selected release's executable. Current platforms are Windows x64, Linux x64 and macOS Intel/Apple Silicon. |
-| Coding environment | Verify its supported skill discovery and MCP configuration mechanisms. Use that environment's current documentation for paths, configuration format and reload requirements. |
+| Coding environment | Verify its supported skill discovery and native MCP Streamable HTTP configuration mechanisms. Use that environment's current documentation for paths, configuration format and reload requirements. |
 | Node.js, npm and npx | Execute `node --version`, `npm --version` and `npx --version`; verify a supported Node.js LTS release and accessibility from both the launcher and IDE. Install or correct the environment when needed, then repeat the checks. |
 | File locations | Resolve the intended absolute paths, check access, inspect existing contents and preserve installations, configuration and working data before replacement. |
 | Downloads | Retrieve the selected release and required dependencies from approved sources. Preserve download, proxy, certificate and registry failures with their technical causes. |
@@ -159,13 +159,32 @@ Use a persistent background process through the host environment's supported mec
 
 Read the actual address reported at startup. The usual MCP endpoint is `http://127.0.0.1:58454/mcp`; a port conflict can produce another port. Configure the actual endpoint.
 
-Merge an MCP entry into the coding environment's supported configuration, preserving its other servers. The standard adapter command is:
+Merge a native Streamable HTTP entry into the coding environment's supported configuration, preserving its other servers and existing per-tool settings. Use its direct server URL field with the actual `/mcp` endpoint. A running Bridge is required; the coding environment connects to it rather than starting an adapter.
 
-```text
-npx -y mcp-remote@latest http://127.0.0.1:<actual-port>/mcp
+For Codex, use `~/.codex/config.toml` or the trusted project's `.codex/config.toml`:
+
+```toml
+[mcp_servers.sap-dev]
+url = "http://127.0.0.1:58454/mcp"
 ```
 
-Use the configuration format and scope appropriate to the detected environment. With multiple instances, use distinguishable server names and route each project to its intended endpoint. A global MCP entry must be reviewed alongside project-specific entries so the effective connection is unambiguous.
+For VS Code with Copilot, merge into workspace-root `.mcp.json` under `mcpServers`, or use the native personal `~/.copilot/mcp-config.json`:
+
+```json
+{
+  "mcpServers": {
+    "sap-dev": {
+      "type": "http",
+      "url": "http://127.0.0.1:58454/mcp",
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+Replace `58454` with the actual port. When upgrading an adapter-based configuration, replace that server's `command` and `args` (including `mcp-remote` or `--header-file`) with the native HTTP connection fields. Node.js remains a Bridge/browser prerequisite. Local loopback connections use the dashboard's selected account for productive work; connection setup adds no token or separate OAuth sign-in.
+
+Use the configuration format and scope appropriate to the detected environment. Consult its current official documentation, including [Codex MCP setup](https://developers.openai.com/codex/mcp/) or [VS Code MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration). With multiple instances, use distinguishable server names and route each project to its intended endpoint. A global MCP entry must be reviewed alongside project-specific entries so the effective connection is unambiguous. Bridge uses session-based Streamable HTTP with standard protocol negotiation; a sessionless-only client needs a supported session-capable client.
 
 Reload or reconnect the coding environment as required. Verify that it discovers the intended sap-dev skill and can make an actual MCP call. If the current session cannot refresh its tools, give the user the exact reload/reconnect action and resume verification afterwards. A saved configuration file alone leaves connection readiness unverified.
 
