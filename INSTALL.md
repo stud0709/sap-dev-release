@@ -10,7 +10,7 @@ Examples:
 
 > Install a separate sandbox version, keep my existing installation running, and use a separate workspace.
 
-For human instructions and illustrations, use the [Setup guide](https://github.com/stud0709/sap-dev-release/wiki/Setup). For an existing installation, also read [Upgrade](https://github.com/stud0709/sap-dev-release/wiki/Upgrade). This procedure describes the agent's installation work; the selected release's own instructions govern its supported features and compatibility.
+After installation, open **Documentation** in the workspace dashboard for the illustrated **Setup** and **Upgrade** guides. Agents can read these guides with `sap_read_docs` using `collection: "wiki"` and `document_id: "setup"` or `"upgrade"`. This procedure describes the agent's installation work; the selected release's own instructions govern its supported features and compatibility.
 
 ## 1. Establish the target
 
@@ -51,7 +51,7 @@ One instance shares its selected account/organization and GUI installation setti
 
 For a version-specific project, align both its discovered skill and its MCP endpoint with the intended bundle. A symbolic link selects skill files; it leaves the configured runtime endpoint unchanged. Check the coding environment's discovery rules and resolve duplicate local/global registrations that would make selection ambiguous.
 
-Use [Server instances and workspace versions](https://github.com/stud0709/sap-dev-release/wiki/Server-Instances-and-Workspace-Versions) for compatibility and isolation details. Use separate workspaces when experimenting with versions, and preserve a private backup before any required format/schema upgrade.
+Use **Server instances and workspace versions** in the installed dashboard’s **Documentation** for compatibility and isolation details. Use separate workspaces when experimenting with versions, and preserve a private backup before any required format/schema upgrade.
 
 ### Example: shared versions with local project links
 
@@ -114,14 +114,14 @@ Use the same operating-system account and, when configured, the same `PLAYWRIGHT
 
 ### Prepare SAP GUI for Java when requested
 
-Use the selected release's [SAP GUI setup requirements](https://github.com/stud0709/sap-dev-release/wiki/Setup#6-setting-up-sap-gui-for-java-automation-optional). On the computer that will host the GUI:
+After startup, consult **Documentation → Setup → Setting up SAP GUI for Java automation** for the selected release. On the computer that will host the GUI:
 
 1. Locate a full supported JDK. Run the chosen JDK's `java -version` and `javac -version` and check its required version and architecture. Offer an approved user-local JDK installation or ask the administrator to provision one when needed.
 2. Locate a supported SAP GUI for Java installation. If absent, direct the user to obtain it from SAP or their administrator using the organization's licensed software process. Continue GUI setup after it is available.
 3. Configure the actual GUI and Java executable paths through the dashboard. Follow company policy for SAP GUI scripting preferences and required SAP authorization.
 4. Verify GUI startup and the requested capability through the supported workflow. Keep GUI readiness pending until this verification succeeds; HTTP or MCP connectivity alone leaves it unverified.
 
-For a remote GUI host, use [Remote Java GUI setup](https://github.com/stud0709/sap-dev-release/wiki/Running-SAP-GUI-for-Java-in-VDI) and verify prerequisites on that host. SAP GUI for Windows used for human-led debugging is a different workflow from Java GUI automation.
+For a remote GUI host, use **Running SAP GUI for Java in VDI / Remote Desktops** in the installed dashboard’s **Documentation** and verify prerequisites on that host. SAP GUI for Windows used for human-led debugging is a different workflow from Java GUI automation.
 
 ### Company-specific setup policy
 
@@ -133,7 +133,7 @@ Keep the functional readiness checks and release compatibility requirements when
 
 Use [sap-dev releases](https://github.com/stud0709/sap-dev-release/releases). Resolve an explicit requested version, or the latest published stable release for a new installation when the user has left the version open. Record the exact tag and archive URL before downloading. Select prereleases only when requested.
 
-Read the selected release's notes and compatibility guidance. When using instructions from `main`, resolve the release first and use its matching installation instructions when published with that tag or archive. Check the current wiki's applicability to the chosen release; preserve a visible mismatch rather than applying a newer procedure to an unsupported bundle. If required release guidance or assets are unavailable, explain what is missing and resolve the supported release choice with the user.
+Read the selected release's notes and compatibility guidance. When using instructions from `main`, resolve the release first and use its matching installation instructions when published with that tag or archive. Use the guides embedded with the selected release and preserve a visible mismatch rather than applying a newer procedure to an unsupported bundle. If required release guidance or assets are unavailable, explain what is missing and resolve the supported release choice with the user.
 
 Review the selected release's license and privacy statement with the user. Complete required legal acknowledgement through the dashboard. Explain usage reporting according to those published terms.
 

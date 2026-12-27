@@ -8,12 +8,12 @@ Connect modern AI IDEs and agents such as Google Antigravity, Cursor, Windsurf, 
 
 ## What can your agent do?
 
-- **Understand your SAP system:** Search source code, trace dependencies and where-used references, and explore DDIC objects, enhancements, and OData services. [Explore capabilities](https://github.com/stud0709/sap-dev-release/wiki/Explorative-Tools)
-- **Develop with real SAP feedback:** Fetch, edit, syntax-check, push, and activate ABAP objects; run ABAP Unit tests and review version differences. [Development workflow](https://github.com/stud0709/sap-dev-release/wiki/Code-Editing)
-- **Investigate runtime problems:** Set breakpoints, step through execution, inspect variables, and capture request traces. [Debugging](https://github.com/stud0709/sap-dev-release/wiki/Debugging)
-- **Work through ATC findings:** Give the agent an imported ATC run to investigate and remediate, with progress visible in the dashboard. [ATC remediation](https://github.com/stud0709/sap-dev-release/wiki/Processing-ATC-Findings)
-- **Maintain SAP Customizing:** Discover SPRO activities, inspect configuration, and apply approved changes with transport recording. [Customizing](https://github.com/stud0709/sap-dev-release/wiki/Customizing-Management)
-- **Stay in control:** Approve object writes, API access, and GUI operations through dashboard guards, with encrypted connection settings and optional Cloudification API checks. [Permissions](https://github.com/stud0709/sap-dev-release/wiki/Permissions)
+- **Understand your SAP system:** Search source code, trace dependencies and where-used references, and explore DDIC objects, enhancements, and OData services.
+- **Develop with real SAP feedback:** Fetch, edit, syntax-check, push, and activate ABAP objects; run ABAP Unit tests and review version differences.
+- **Investigate runtime problems:** Set breakpoints, step through execution, inspect variables, and capture request traces.
+- **Work through ATC findings:** Give the agent an imported ATC run to investigate and remediate, with progress visible in the dashboard.
+- **Maintain SAP Customizing:** Discover SPRO activities, inspect configuration, and apply approved changes with transport recording.
+- **Stay in control:** Approve object writes, API access, and GUI operations through dashboard guards, with encrypted connection settings and optional Cloudification API checks.
 
 ---
 
@@ -23,7 +23,7 @@ The `sap-dev` AI Skill is distributed as pre-packaged release archives published
 
 👉 **[Download the Latest Release from GitHub Releases](https://github.com/stud0709/sap-dev-release/releases)**
 
-Each release contains the complete autonomous skill bundle, including cross-compiled binaries (`sap-bridge` for Windows, Linux, and macOS Intel / Apple Silicon). The runtime embeds its execution guides, released wiki, ATC remediation guidance and matching backend references. Agents retrieve documentation through the connected documentation tools.
+Each release contains the complete autonomous skill bundle, including cross-compiled binaries (`sap-bridge` for Windows, Linux, and macOS Intel / Apple Silicon). The runtime embeds its execution guides, searchable user guides, ATC remediation guidance and matching backend references. Agents retrieve documentation through the connected documentation tools.
 
 ---
 
@@ -35,7 +35,7 @@ Open the project folder you intend to use in your coding environment and ask you
 
 Use the same command for each new customer/project folder. The agent should reuse the appropriate installation and running Bridge instance, verify the project context and return its complete workspace dashboard link. A fresh folder can obtain the link before its vault or dashboard shortcut exists. Open that link to sign in and create or unlock the workspace vault.
 
-For guided installation on a new computer or a different installation layout, give the agent [INSTALL.md](INSTALL.md). It covers local and shared installations, project links, separate versions and prerequisite preparation. The [Setup guide](https://github.com/stud0709/sap-dev-release/wiki/Setup) provides the human walkthrough. For a manual project-local installation:
+For guided installation on a new computer or a different installation layout, give the agent [INSTALL.md](INSTALL.md). It covers local and shared installations, project links, separate versions and prerequisite preparation. After sign-in, choose **Documentation** in the dashboard for the illustrated setup guide. For a manual project-local installation:
 
 1. **Download Archive**: Download `sap-dev-v<version>.zip` from the latest [GitHub Release](https://github.com/stud0709/sap-dev-release/releases).
 2. **Extract into Workspace**: Extract the archive directly into your project's `.agents/skills/` directory:
@@ -53,8 +53,9 @@ For guided installation on a new computer or a different installation layout, gi
                └── references/
    ```
 3. **Configure & Launch**:
-   - Follow the step-by-step setup and connection guide in the [Project Wiki](https://github.com/stud0709/sap-dev-release/wiki).
-   - Sign in to the intended organization, then unlock the separate workspace vault. Account creation alone does not grant organization access; see [Sign-in and organizations](https://github.com/stud0709/sap-dev-release/wiki/Sign-in-and-Organizations).
+   - [Start Bridge and connect your IDE](INSTALL.md#5-start-bridge-and-connect-the-coding-environment) using native Streamable HTTP. Ask your agent for the dashboard link for this project.
+   - Open **Documentation → Setup** in your workspace dashboard for help configuring a connection.
+   - Sign in to the intended organization, then unlock the separate workspace vault. Account creation alone does not grant organization access. See **Sign-in and organizations** in the dashboard guides.
    - Configure your target SAP landscape credentials in the local web dashboard.
 
 After workspace initialization, open the generated shortcut for later visits while Bridge is running: `sap-dashboard.url` on Windows, `sap-dashboard.webloc` on macOS, or `sap-dashboard.desktop` on Linux. If the shortcut is missing or points to a different runtime, use the initial command again to obtain the verified link for the current project and instance.
@@ -63,7 +64,7 @@ After workspace initialization, open the generated shortcut for later visits whi
 
 ## 📚 Documentation & Resources
 
-- 📖 **Documentation & Guides**: Visit the official [sap-dev-release Wiki](https://github.com/stud0709/sap-dev-release/wiki) for setup instructions, MCP tool references, permissions, and architecture overviews.
+- 📖 **Documentation and guides** are available offline in the workspace dashboard. Choose **Documentation** to browse the guides for your installed version or search their full text.
 - 💬 **Community & Support**: Join the conversation on the [Discord Community](https://discord.gg/6EaVkJ9D) or file issue reports on [GitHub Issues](https://github.com/stud0709/sap-dev/issues).
 
 ---

@@ -1,6 +1,6 @@
 # Privacy Statement
 
-Last updated: 14 November 2026
+Last updated: 17 November 2026
 
 This statement explains how account registration, WorkOS sign-in and automatic usage telemetry process information about you. For registration, questions about this statement or your records, contact the Author. [Contact the Author](https://github.com/stud0709).
 
@@ -24,7 +24,7 @@ Usage telemetry does not include SAP® source code, business data, prompts, tool
 
 Account and authentication information is used to register users and organizations and control access to the software. Usage telemetry is used to compile statistics about software use and attribute those statistics to the registered user and organization.
 
-Usage records are sent over an encrypted HTTPS connection to the Author's Grafana Cloud account. Grafana Cloud and its infrastructure providers also receive ordinary network connection information, such as the sending IP address. See [Grafana Labs' privacy information](https://grafana.com/legal/privacy-policy/) and [data-processing information](https://grafana.com/legal/data-processing-agreement/).
+When a valid sap-dev session is available, the software sends usage records over HTTPS to the Author's sap-dev authority, which checks the session and forwards accepted metrics to the Author's Grafana Cloud account. The gateway receives connection information such as the sending IP address. See [Grafana Labs' privacy information](https://grafana.com/legal/privacy-policy/) and [data-processing information](https://grafana.com/legal/data-processing-agreement/).
 
 The Author retains received usage telemetry for **14 days**.
 
